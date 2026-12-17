@@ -38,7 +38,7 @@
       })();
     </script>
     <title>瘋狂農場•果實計算器</title>
-    <meta name="app-version" content="5.0.2" />
+    <meta name="app-version" content="5.1.0" />
     <script>
       (function () {
         try {
@@ -1589,6 +1589,8 @@ body.theme-light .dropdown-item-btn.q-theme-灰色 {
 }
 
 .title-row {
+  position: relative;
+  z-index: 25;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1671,6 +1673,109 @@ body.theme-light .val-prec-dropdown-menu {
 body.theme-light .reactor-total-price {
   color: #b45309;
   text-shadow: 0 2px 10px rgba(217, 119, 6, 0.18);
+}
+
+.reactor-price-row {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.reactor-convert-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.reactor-convert-switch {
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.reactor-convert-pill {
+  width: 36px;
+  height: 20px;
+}
+.reactor-convert-pill::after {
+  width: 14px;
+  height: 14px;
+}
+.switch-unit input:checked + .reactor-convert-pill::after {
+  transform: translateX(16px);
+}
+.reactor-convert-dec-btn {
+  padding: 3px 9px;
+  font-size: 11px;
+}
+.reactor-convert-result {
+  margin-top: 2px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(6, 16, 32, 0.62);
+  border: 1px solid var(--glass-border);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+}
+body.theme-light .reactor-convert-result {
+  background: rgba(255, 255, 255, 0.72);
+}
+.reactor-convert-result .conv-label {
+  color: var(--text-muted);
+}
+.reactor-convert-result .conv-sep {
+  color: var(--text-dim);
+}
+.conv-item {
+  font-weight: 900;
+  white-space: nowrap;
+}
+.conv-base-金 {
+  color: #22d3ee;
+}
+body.theme-light .conv-base-金 {
+  color: #0284c7;
+}
+.conv-base-水晶 {
+  color: #ffd23f;
+}
+body.theme-light .conv-base-水晶 {
+  color: #b45309;
+}
+.conv-base-流光 {
+  color: #38f6ff;
+  background: linear-gradient(90deg, #38f6ff, #f472b6, #fde047);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.conv-base-星空 {
+  color: #f472b6;
+  background: linear-gradient(90deg, #c084fc, #38f6ff, #f472b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+body.theme-light .conv-base-流光,
+body.theme-light .conv-base-星空 {
+  color: #7c3aed;
+  background: linear-gradient(90deg, #0284c7, #7c3aed, #db2777);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .reactor-right-mult {
@@ -3460,7 +3565,20 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
                     </div>
                   </div>
                 </div>
-                <strong id="selectedPriceText" class="reactor-total-price">0</strong>
+                <div class="reactor-price-row">
+                  <strong id="selectedPriceText" class="reactor-total-price">0</strong>
+                  <div id="convertBaseControlBox" class="reactor-convert-controls" hidden>
+                    <label class="switch-unit reactor-convert-switch" title="換算同價格相當於其他基礎詞條的重量%">
+                      <input id="convertBaseToggle" type="checkbox" />
+                      <div class="astra-toggle-switch reactor-convert-pill"></div>
+                      <span>換算為其他基礎詞條</span>
+                    </label>
+                    <button id="convertPctDecBtn" class="prec-badge-btn reactor-convert-dec-btn" type="button" hidden aria-label="切換換算百分比小數顯示">
+                      <span>小數: <span id="convertPctDecText">無</span></span>
+                    </button>
+                  </div>
+                </div>
+                <div id="convertBaseResultRow" class="reactor-convert-result" hidden></div>
               </div>
               <div class="reactor-right-mult">
                 <div class="mult-tag">◈ 詞條總倍率</div>
@@ -3557,7 +3675,7 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
       <!-- 頁尾資訊 -->
       <footer class="cyber-footer-3d" data-ui3d="panel">
         <div class="footer-badge-row">
-          <span class="footer-badge">v5.0.2</span>
+          <span class="footer-badge">v5.1.0</span>
           <span class="footer-author">Crafted with ⚡ by ZN...</span>
         </div>
         <p class="footer-copyright">
@@ -3648,19 +3766,12 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
           <div id="changelogSimpleView" class="changelog-view-container">
           <div class="modal-section-card changelog-card changelog-latest-release">
             <div class="changelog-version-header">
-              <span class="changelog-version-badge">v5.0.2</span>
+              <span class="changelog-version-badge">v5.1.0</span>
               <span class="changelog-version-tag">最新版本</span>
             </div>
             <ul class="changelog-ul changelog-simple-ul">
+              <li>🔄 <strong>新增「換算為其他基礎詞條」</strong>：重量超過 20% 且選擇金、水晶、流光或星空時，可一鍵換算同價值相當於另外三種基礎詞條的重量%，並可自由切換%是否顯示小數。</li>
               <li>🎃 <strong>作物數值校準</strong>：微調「迷路的瘋象南瓜」價格係數，讓試算結果更貼近遊戲內實際售價。</li>
-            </ul>
-          </div>
-          <div class="modal-section-card changelog-card changelog-post-release">
-            <div class="changelog-version-header">
-              <span class="changelog-version-badge">v5.0.1</span>
-              <span class="changelog-version-tag">已發布</span>
-            </div>
-            <ul class="changelog-ul changelog-simple-ul">
               <li>🔥 <strong>新增詞條與全選分區調整</strong>：新增「火燒雲」詞條，「幽魂」移到天氣區並加入一鍵全選，「隕石」移到活動區，之前自訂過排序的玩家也會自動補齊。</li>
               <li>🍁 <strong>新增作物「楓樹（楓葉）」與 70 種果實圖片數據更新</strong>：新加入至臻作物「楓樹（楓葉）」，全部 70 種果實皆補齊遊戲原圖；補上銀杏生長耗時、修正雪蓮價格與秋水仙耗時，1 小時以上的總耗時改為省略秒數更簡潔。</li>
             </ul>
@@ -3801,27 +3912,20 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
           <div id="changelogProView" class="changelog-view-container" style="display: none;">
           <div class="modal-section-card changelog-card changelog-latest-release">
             <div class="changelog-version-header">
-              <span class="changelog-version-badge">v5.0.2</span>
+              <span class="changelog-version-badge">v5.1.0</span>
               <span class="changelog-version-tag">最新版本</span>
             </div>
             <ul class="changelog-ul">
-              <li><strong>作物數值校準</strong>：
-                <br>• 微調「迷路的瘋象南瓜」價格係數，讓試算結果更貼近遊戲內實際售價。
+              <li><strong>新增「換算為其他基礎詞條」與等效%小數切換</strong>：
+                <br>• 當輸入重量超過 20% 且基礎詞條選取金、水晶、流光或星空時，預估總價值旁自動顯示「換算為其他基礎詞條」開關（預設關閉且不記憶，未達條件即自動隱藏）。
+                <br>• 開啟後於總價值下方依對應詞條色彩顯示相當於另外三種基礎詞條的重量%，並提供「小數：無 / 2位」記憶切換按鈕；同時於功能說明補入開關說明。
               </li>
-            </ul>
-          </div>
-          <div class="modal-section-card changelog-card changelog-post-release">
-            <div class="changelog-version-header">
-              <span class="changelog-version-badge">v5.0.1</span>
-              <span class="changelog-version-tag">已發布</span>
-            </div>
-            <ul class="changelog-ul">
               <li><strong>詞條新增與分區調整</strong>：
                 <br>• 於活動與下架詞條區新增「火燒雲」，「幽魂」移至天氣詞條區並納入「全選(流)」與「全選(瓷)」，「隕石」移至活動與下架詞條區並自天氣全選移除；自訂排序玩家亦會自動補齊。
               </li>
-              <li><strong>新增作物「楓樹（楓葉）」與 70 種果實圖片數據更新</strong>：
+              <li><strong>新增作物「楓樹（楓葉）」、70 種果實圖示與數據校準</strong>：
                 <br>• 新加入至臻作物「楓樹（楓葉）」並搭配一致之至臻圖示，補齊全部 70 種果實遊戲原圖。
-                <br>• 補上銀杏生長耗時、修正雪蓮價格與秋水仙生長耗時；總生長耗時於 1 小時以上省略秒數（超過 30 秒進位 1 分）、未滿 1 小時保留秒數。
+                <br>• 補上銀杏生長耗時、修正雪蓮價格與秋水仙生長耗時，並微調「迷路的瘋象南瓜」價格係數；總生長耗時於 1 小時以上省略秒數（超過 30 秒進位 1 分）、未滿 1 小時保留秒數。
               </li>
             </ul>
           </div>
@@ -4488,6 +4592,10 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
                   <td>分別控制隱藏首頁的「網址定版公告與記憶提示」或計算器下方的「精準計算提示」，預設皆為關閉並自動記憶；功能說明可隨時於設定內開啟。</td>
                 </tr>
                 <tr>
+                  <td><span class="guide-badge-name">換算為其他基礎詞條</span></td>
+                  <td>重量＞20% 且選取金／水晶／流光／星空時顯示；開啟後換算同價值相當於其他基礎詞條的重量%，開關不記憶（%小數切換會自動記憶）。</td>
+                </tr>
+                <tr>
                   <td><span class="guide-badge-name">全選(流) / 全選(瓷)</span></td>
                   <td>一鍵全選流火版或瓷化版倍率之 17 個天氣詞條；再次點擊即可還原至上次手動選擇之天氣狀態。</td>
                 </tr>
@@ -4706,7 +4814,8 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
       CUSTOM_MUTATIONS: "farm_custom_mutations_v350",
       GRAPHICS: "farm_graphics_pref",
       LEGACY_UI: "farm_legacy_ui_pref",
-      DESKTOP_SITE: "farm_desktop_site_pref"
+      DESKTOP_SITE: "farm_desktop_site_pref",
+      CONVERT_PCT_DECIMALS: "farm_convert_pct_decimals_pref"
     },
     RECIPES: [
       { ingredients: ["生机", "潮湿"], result: "琥珀" },
@@ -8894,7 +9003,9 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
     lastEditedField: "weight",
     activeQuickPct: null,
     lastManualInput: null,
-    changelogMode: "simple"
+    changelogMode: "simple",
+    convertBaseMutations: false,
+    convertPctDecimals: false
   };
 
   global.getSoundEnabled = () => state.soundEnabled;
@@ -8933,6 +9044,11 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
     valPrecTriggerBtn: document.getElementById("valPrecTriggerBtn"),
     valPrecCurrentNum: document.getElementById("valPrecCurrentNum"),
     valPrecDropdownMenu: document.getElementById("valPrecDropdownMenu"),
+    convertBaseControlBox: document.getElementById("convertBaseControlBox"),
+    convertBaseToggle: document.getElementById("convertBaseToggle"),
+    convertPctDecBtn: document.getElementById("convertPctDecBtn"),
+    convertPctDecText: document.getElementById("convertPctDecText"),
+    convertBaseResultRow: document.getElementById("convertBaseResultRow"),
 
     mutationGroupsContainer: document.getElementById("mutationGroupsContainer"),
     batchFlowFireBtn: document.getElementById("batchFlowFireBtn"),
@@ -9470,6 +9586,8 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
     state.selectedMutations.clear();
     state.weatherBatchMode = null;
     state.lastManualWeatherMutations = null;
+    state.convertBaseMutations = false;
+    if (els.convertBaseToggle) els.convertBaseToggle.checked = false;
     updateWeatherBatchButtons();
 
     els.percentInput.value = "";
@@ -9673,6 +9791,72 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
       .join("");
   }
 
+  const CONVERT_BASE_OPTIONS = [
+    { name: "金", mult: 10 },
+    { name: "水晶", mult: 20 },
+    { name: "流光", mult: 30 },
+    { name: "星空", mult: 40 }
+  ];
+  let lastConvRenderSig = "";
+
+  function updateConvertPctDecUI() {
+    if (els.convertPctDecText) {
+      els.convertPctDecText.textContent = state.convertPctDecimals ? "2位" : "無";
+    }
+  }
+
+  function updateBaseConversionUI(crop, hasWeight, safeWeight) {
+    if (!els.convertBaseControlBox || !els.convertBaseResultRow) return;
+    const maxW = Number(crop?.maxWeight) || 0;
+    const pct = (hasWeight && safeWeight > 0 && maxW > 0) ? (safeWeight / maxW) * 100 : 0;
+    const activePct = (hasWeight && safeWeight > 0)
+      ? ((state.lastEditedField === "percent" && els.percentInput.value.trim() !== "" && Number.isFinite(Number(els.percentInput.value)))
+          ? Math.min(100, Number(els.percentInput.value))
+          : pct)
+      : 0;
+    const activeBase = CONVERT_BASE_OPTIONS.find((b) => state.selectedMutations.has(b.name)) || null;
+    const eligible = activePct > 20 + 1e-7 && Boolean(activeBase);
+
+    if (!eligible) {
+      if (!els.convertBaseControlBox.hidden) els.convertBaseControlBox.hidden = true;
+      if (els.convertPctDecBtn && !els.convertPctDecBtn.hidden) els.convertPctDecBtn.hidden = true;
+      if (!els.convertBaseResultRow.hidden) els.convertBaseResultRow.hidden = true;
+      lastConvRenderSig = "";
+      return;
+    }
+
+    if (els.convertBaseControlBox.hidden) els.convertBaseControlBox.hidden = false;
+    if (els.convertBaseToggle && els.convertBaseToggle.checked !== state.convertBaseMutations) {
+      els.convertBaseToggle.checked = state.convertBaseMutations;
+    }
+    if (els.convertPctDecBtn) {
+      const hideDecBtn = !state.convertBaseMutations;
+      if (els.convertPctDecBtn.hidden !== hideDecBtn) els.convertPctDecBtn.hidden = hideDecBtn;
+      updateConvertPctDecUI();
+    }
+
+    if (!state.convertBaseMutations) {
+      if (!els.convertBaseResultRow.hidden) els.convertBaseResultRow.hidden = true;
+      lastConvRenderSig = "";
+      return;
+    }
+
+    const dec = state.convertPctDecimals ? 2 : 0;
+    const sig = `${activeBase.name}|${activePct.toFixed(6)}|${dec}`;
+    if (els.convertBaseResultRow.hidden) els.convertBaseResultRow.hidden = false;
+    if (sig === lastConvRenderSig) return;
+    lastConvRenderSig = sig;
+
+    const parts = CONVERT_BASE_OPTIONS
+      .filter((b) => b.name !== activeBase.name)
+      .map((b) => {
+        const eqPct = activePct * Math.pow(activeBase.mult / b.mult, 2 / 3);
+        const pctStr = dec === 2 ? formatNumber(eqPct, 2) : String(Math.round(eqPct));
+        return `<span class="conv-item conv-base-${b.name}">${pctStr}%${b.name}</span>`;
+      });
+    els.convertBaseResultRow.innerHTML = `<span class="conv-label">相當於：</span>${parts.join('<span class="conv-sep">、</span>')}`;
+  }
+
   function renderSelectedCrop() {
     const crop = getSelectedCrop();
     if (!crop) return;
@@ -9695,6 +9879,7 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
       els.growthTimeBox.textContent = "-";
     }
 
+    updateBaseConversionUI(crop, hasWeight, safeWeight);
     sync3DSceneState();
   }
 
@@ -10834,6 +11019,8 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
     state.selectedMutations.clear();
     state.weatherBatchMode = null;
     state.lastManualWeatherMutations = null;
+    state.convertBaseMutations = false;
+    if (els.convertBaseToggle) els.convertBaseToggle.checked = false;
     updateWeatherBatchButtons();
     els.percentInput.value = "";
     els.weightInput.value = "";
@@ -10986,6 +11173,22 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
     }
   });
 
+  els.convertBaseToggle?.addEventListener("change", () => {
+    state.convertBaseMutations = els.convertBaseToggle.checked;
+    global.AstraAudio.toggle(state.convertBaseMutations);
+    vibrate(10);
+    renderSelectedCrop();
+  });
+
+  els.convertPctDecBtn?.addEventListener("click", () => {
+    state.convertPctDecimals = !state.convertPctDecimals;
+    try { localStorage.setItem(KEYS.CONVERT_PCT_DECIMALS, String(state.convertPctDecimals)); } catch (e) {}
+    updateConvertPctDecUI();
+    global.AstraAudio.tap(840);
+    vibrate(10);
+    renderSelectedCrop();
+  });
+
   els.compareValPrecTriggerBtn?.addEventListener("click", (e) => {
     e.stopPropagation();
     const isOpen = !els.compareValPrecDropdownMenu.hidden;
@@ -11069,6 +11272,8 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
     state.selectedMutations.clear();
     state.weatherBatchMode = null;
     state.lastManualWeatherMutations = null;
+    state.convertBaseMutations = false;
+    if (els.convertBaseToggle) els.convertBaseToggle.checked = false;
     updateWeatherBatchButtons();
     global.AstraAudio.cancel();
     vibrate(20);
@@ -11357,6 +11562,9 @@ body.legacy-ui.theme-light:not(.view-calculator) .cyber-footer-3d {
     const savedPriceDec = Number(localStorage.getItem(KEYS.PRICE_DECIMALS));
     if (savedPriceDec >= 2 && savedPriceDec <= 6) state.priceDigits = savedPriceDec;
     updateValPrecMenuUI();
+
+    state.convertPctDecimals = localStorage.getItem(KEYS.CONVERT_PCT_DECIMALS) === "true";
+    updateConvertPctDecUI();
 
     const savedCmpDec = Number(localStorage.getItem(KEYS.COMPARE_PRICE_DECIMALS));
     if (savedCmpDec >= 2 && savedCmpDec <= 6) state.comparePriceDigits = savedCmpDec;
